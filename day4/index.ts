@@ -1,13 +1,10 @@
 import { getData } from "./data.ts";
 
 function getVariety(letterArr: string[]) {
-	let chars: string[] = [];
-	letterArr.forEach((letter) => {
-		if (!chars.includes(letter)) {
-			chars.push(letter);
-		}
-	})
-	return chars.length - 1;
+	const known = new Set(letterArr);
+	known.delete("?");
+
+	return Math.max(1, known.size);
 }
 
 function solvesRow(row: string[], inputLength: number) {
@@ -49,17 +46,9 @@ function solve(data: string[][]) {
 	let count = 0;
 
 	data.forEach((row) => {
-		console.log(`row: ${row}`);
 		const letterVariety = getVariety(row);
 
-		// row with only ??? still needs one input
-		if (letterVariety === 0) {
-			console.log("WHAT?");
-			count++;
-			return;
-		}
-
-		for (let i = letterVariety; i < row.length; i++) {
+		for (let i = letterVariety; i <= row.length; i++) {
 
 			if (solvesRow(row, i)) {
 				count += i;
@@ -78,8 +67,8 @@ function solve(data: string[][]) {
 }
 
 const data = await getData('./data.txt');
-// const count1 = solve(data);
-// console.log(`total count1 is: ${count1}`);
+const count1 = solve(data);
+console.log(`total count1 is: ${count1}`);
 
 let data2 = "";
 data.forEach((row) => {
